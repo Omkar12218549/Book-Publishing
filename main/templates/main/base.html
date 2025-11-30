@@ -1,0 +1,59 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}Book Haven | Publish & Learn{% endblock %}</title>
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="{% static 'main/css/style.css' %}">
+  
+  <!-- Google Fonts + Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+  <!-- 🌐 Sticky Navbar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="{% url 'home' %}" class="logo">📚 <span>Book Haven</span></a>
+      
+      <nav>
+        <ul class="nav-links">
+          <li><a href="{% url 'publish' %}">Publish</a></li>
+          <li><a href="{% url 'books' %}">Books</a></li>
+          <li><a href="{% url 'courses' %}">Courses</a></li>
+          <li><a href="{% url 'submit' %}">Submit</a></li>
+          <li><a href="{% url 'about' %}">About</a></li>
+        </ul>
+      </nav>
+      
+      <a href="{% url 'join' %}" class="btn-primary join-btn">Join Now</a>
+    </div>
+  </header>
+
+  <!-- 🔽 Dynamic Page Content -->
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- 🦶 Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <p>© <span id="year"></span> <strong>Book Haven</strong> — Empowering Authors Worldwide.</p>
+      <div class="social-links">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

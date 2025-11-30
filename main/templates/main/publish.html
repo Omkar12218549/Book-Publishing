@@ -1,0 +1,223 @@
+{% extends "main/base.html" %}
+{% load static %}
+
+{% block title %}Publish Your Book | Book Haven{% endblock %}
+
+{% block content %}
+<style>
+  body {
+    background: #f5ecd7;
+    font-family: 'Georgia', serif;
+    color: #4b3b2f;
+    overflow-x: hidden;
+  }
+
+  .paper-bg {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    background: url("{% static 'main/images/hollo.gif' %}") center center / cover no-repeat;
+    background-attachment: fixed;
+    padding: 60px 0;
+  }
+
+  .paper-bg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(80, 60, 40, 0.25);
+    backdrop-filter: contrast(1.4) brightness(0.9);
+    z-index: 0;
+  }
+
+  .publish-container {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+    padding: 30px;
+  }
+
+  .publish-image img {
+    width: 90%;
+    max-width: 420px;
+    border-radius: 12px;
+    box-shadow: 0 0 25px rgba(60, 40, 20, 0.2);
+    border: 4px solid #d8c6a3;
+    transform: rotate(-1.5deg);
+  }
+
+  /* Publish Form */
+  .publish-form {
+    flex: 1.1;
+    background: rgba(255, 245, 230, 0.65);   /* More transparent */
+    border: 2px solid #c6b396;
+    padding: 40px;
+    border-radius: 18px;
+    box-shadow: 0 6px 18px rgba(80, 55, 30, 0.25);
+    backdrop-filter: blur(3px);
+  }
+
+  .publish-form h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 2rem;
+    font-weight: bold;
+    color: #3c2f25;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .publish-form input,
+  .publish-form textarea,
+  .publish-form button {
+    width: 100%;
+    padding: 14px;
+    margin: 12px 0;
+    font-size: 16px;
+    border-radius: 10px;
+    border: 1px solid #b79c7a;
+    background: #f9f1df;
+    color: #3b2a1e;
+    font-family: 'Georgia', serif;
+  }
+
+  .publish-form button {
+    background: linear-gradient(90deg, #8c6d4e, #5a4029);
+    color: #f5ecd7;
+    font-weight: bold;
+    cursor: pointer;
+    letter-spacing: 1px;
+    border: none;
+    transition: 0.3s ease;
+  }
+
+  .publish-form button:hover {
+    transform: scale(1.03);
+    background: linear-gradient(90deg, #5a4029, #8c6d4e);
+  }
+
+  /* --------------------
+      AUTHOR REVIEWS
+  -------------------- */
+  .reviews-section {
+    margin-top: 60px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .reviews-section h2 {
+    font-size: 2rem;
+    color: #3b2a1e;
+    margin-bottom: 25px;
+    font-weight: bold;
+    text-transform: uppercase;
+  }
+
+  .reviews-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+  }
+
+  .review-card {
+    width: 260px;
+    background: rgba(255, 245, 230, 0.65);
+    border: 2px solid #c6b396;
+    padding: 20px;
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(60, 40, 20, 0.2);
+    cursor: pointer;
+    transition: 0.4s ease;
+    font-style: italic;
+  }
+
+  .review-card:hover {
+    background: rgba(255, 245, 230, 0.85);
+    transform: scale(1.03);
+    box-shadow: 0 0 25px rgba(50, 30, 10, 0.25);
+  }
+
+  .review-author {
+    margin-top: 12px;
+    font-weight: bold;
+    text-align: right;
+    color: #5a4029;
+  }
+
+  @media (max-width: 950px) {
+    .publish-container {
+      flex-direction: column;
+      text-align: center;
+    }
+    .publish-form { width: 95%; }
+    .publish-image img { width: 70%; }
+  }
+</style>
+
+<div class="paper-bg">
+
+  <!-- FORM + IMAGE -->
+  <div class="publish-container">
+
+    <!-- Left Image -->
+    <div class="publish-image">
+      <img src="{% static 'main/images/publish.png' %}" alt="Publish Image">
+    </div>
+
+    <!-- Form -->
+    <div class="publish-form">
+      <h2>Publish Your Book</h2>
+
+      <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <input type="text" name="title" placeholder="Book Title" required>
+        <input type="text" name="author" placeholder="Author Name" required>
+        <textarea name="description" rows="5" placeholder="Short Description..." required></textarea>
+        <input type="file" name="bookfile" accept=".pdf,.docx" required>
+        <button type="submit">Publish Now 📚</button>
+      </form>
+    </div>
+
+  </div>
+
+  <!-- AUTHORS REVIEW SECTION -->
+  <div class="reviews-section">
+    <h2>WHAT AUTHORS SAY ABOUT US ✒️</h2>
+
+    <div class="reviews-container">
+
+      <div class="review-card">
+        “Book Haven made publishing effortless.  
+        The support team is phenomenal!”
+        <div class="review-author">— Aarav Sharma</div>
+      </div>
+
+      <div class="review-card">
+        “The vintage interface inspired my creativity.  
+        My book found its ideal home here.”
+        <div class="review-author">— Meera Thakur</div>
+      </div>
+
+      <div class="review-card">
+        “Smooth experience, quick approvals,  
+        and amazing exposure!”
+        <div class="review-author">— Rohan Pathak</div>
+      </div>
+
+      <div class="review-card">
+        “Perfect for new authors.  
+        I published my first novel stress-free!”
+        <div class="review-author">— Kavya Patel</div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}

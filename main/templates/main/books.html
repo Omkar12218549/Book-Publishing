@@ -1,0 +1,328 @@
+{% extends "main/base.html" %}
+{% load static %}
+{% block title %}Books - BookHub{% endblock %}
+
+{% block content %}
+<style>
+
+    /* 🔥 Anime Background */
+    body {
+        background: url('https://i.pinimg.com/originals/3c/9b/e3/3c9be38187fe527f32d4514a04578a6c.jpg') no-repeat center center fixed;
+        background-size: cover;
+        font-family: 'Georgia', serif;
+        position: relative;
+    }
+
+    body::before {
+        content: "";
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: rgba(10, 10, 35, 0.55);
+        z-index: -1;
+    }
+
+    /* Section Title */
+    h2 {
+        text-align: center;
+        font-size: 2.4rem;
+        font-weight: bold;
+        margin-top: 20px;
+        color: #f4f0e6;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    /* Category Buttons */
+    .category-buttons {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin: 25px 0;
+    }
+
+    .category-buttons button {
+        padding: 10px 20px;
+        background: rgba(255,255,255,0.15);
+        backdrop-filter: blur(4px);
+        border: 2px solid #eae1d5;
+        color: #fff;
+        font-size: 16px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .category-buttons button:hover,
+    .category-buttons button.active {
+        background: #f8d478;
+        color: #1f150d;
+        font-weight: bold;
+        transform: scale(1.05);
+        box-shadow: 0 0 12px rgba(255,229,150,0.9);
+    }
+
+    /* Book Cards */
+    .book-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 25px;
+        padding: 20px;
+        margin-top: 10px;
+    }
+
+    .fade-card {
+        opacity: 0;
+        transform: translateY(15px);
+        animation: fadeIn 0.6s ease-out forwards;
+    }
+
+    @keyframes fadeIn {
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .book-card {
+        background: rgba(255,255,255,0.85);
+        padding: 15px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        text-align: center;
+        transition: 0.3s;
+    }
+
+    .book-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 8px 22px rgba(0,0,0,0.25);
+    }
+
+    .book-card img {
+        width: 100%;
+        height: 260px;
+        object-fit: cover;
+        border-radius: 10px;
+    }
+
+    .book-card h3 {
+        margin-top: 10px;
+        font-size: 1.2rem;
+        color: #2e251c;
+    }
+
+    .book-card p {
+        color: #4f4337;
+        font-size: 0.95rem;
+    }
+
+    /* ⭐ PREMIUM GOLD PUBLISHING STEPS */
+    .publishing-steps {
+        margin-top: 60px;
+        padding: 40px;
+        border-radius: 12px;
+        backdrop-filter: blur(10px);
+        background: rgba(255,255,255,0.15);
+        box-shadow: 0 0 25px rgba(255,223,150,0.25);
+    }
+
+    .steps-main-title {
+        text-align: center;
+        font-size: 34px;
+        font-weight: 800;
+        color: #f9e7c2;
+        letter-spacing: 1.5px;
+        text-shadow: 0 0 8px rgba(255,215,130,0.9);
+        margin-bottom: 40px;
+    }
+
+    .steps-wrapper {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 25px;
+    }
+
+    .step-card {
+        background: linear-gradient(145deg, #ffffffaa, #e8dcc5aa);
+        border-radius: 15px;
+        padding: 25px;
+        text-align: center;
+        backdrop-filter: blur(8px);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        border: 1px solid rgba(255,210,140,0.6);
+        transition: 0.4s;
+    }
+
+    .step-card:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 0 15px 35px rgba(255,220,160,0.6);
+    }
+
+    .step-icon {
+        font-size: 40px;
+        margin-bottom: 12px;
+    }
+
+    .step-card h3 {
+        font-size: 20px;
+        font-weight: 700;
+        color: #3b2d1e;
+    }
+
+    .step-card p {
+        font-size: 15px;
+        margin-top: 8px;
+        color: #4f4537;
+    }
+
+</style>
+
+
+
+<h2>BROWSE BOOKS BY COLLECTION</h2>
+
+<!-- CATEGORY BUTTONS -->
+<div class="category-buttons">
+    <button class="active" onclick="filterBooks('poetry', event)">Poetry</button>
+    <button onclick="filterBooks('sports', event)">Sports</button>
+    <button onclick="filterBooks('memoir', event)">Memoir</button>
+    <button onclick="filterBooks('fiction', event)">Fiction</button>
+    <button onclick="filterBooks('nonfiction', event)">Non-Fiction</button>
+    <button onclick="filterBooks('research', event)">Academic Research</button>
+    <button onclick="filterBooks('classics', event)">Classics</button>
+    <button onclick="filterBooks('editors', event)">Editor's Picks</button>
+</div>
+
+<!-- BOOK LIST -->
+<div class="book-list" id="bookContainer">
+
+    {% for i in "12345" %}
+        <div class="book-card category-poetry fade-card">
+            <img src="{% static 'main/images/poetry' %}{{ i }}.png">
+            <h3>Poetry Book {{ i }}</h3>
+            <p>by Author {{ i }}</p>
+        </div>
+    {% endfor %}
+
+    {% for i in "12345" %}
+        <div class="book-card category-sports" style="display:none;">
+            <img src="{% static 'main/images/sports' %}{{ i }}.png">
+            <h3>Sports Book {{ i }}</h3>
+            <p>by Author {{ i }}</p>
+        </div>
+    {% endfor %}
+
+    {% for i in "12345" %}
+        <div class="book-card category-memoir" style="display:none;">
+            <img src="{% static 'main/images/memoir' %}{{ i }}.png">
+            <h3>Memoir Book {{ i }}</h3>
+            <p>by Author {{ i }}</p>
+        </div>
+    {% endfor %}
+
+    {% for i in "12345" %}
+        <div class="book-card category-fiction" style="display:none;">
+            <img src="{% static 'main/images/fiction' %}{{ i }}.png">
+            <h3>Fiction Book {{ i }}</h3>
+            <p>by Author {{ i }}</p>
+        </div>
+    {% endfor %}
+
+    {% for i in "12345" %}
+        <div class="book-card category-nonfiction" style="display:none;">
+            <img src="{% static 'main/images/nonfiction' %}{{ i }}.png">
+            <h3>Non-Fiction Book {{ i }}</h3>
+            <p>by Author {{ i }}</p>
+        </div>
+    {% endfor %}
+
+    {% for i in "12345" %}
+        <div class="book-card category-research" style="display:none;">
+            <img src="{% static 'main/images/research' %}{{ i }}.png">
+            <h3>Research Paper {{ i }}</h3>
+            <p>by Author {{ i }}</p>
+        </div>
+    {% endfor %}
+
+    {% for i in "12345" %}
+        <div class="book-card category-classics" style="display:none;">
+            <img src="{% static 'main/images/classic' %}{{ i }}.png">
+            <h3>Classic Book {{ i }}</h3>
+            <p>by Author {{ i }}</p>
+        </div>
+    {% endfor %}
+
+    {% for i in "12345" %}
+        <div class="book-card category-editors" style="display:none;">
+            <img src="{% static 'main/images/editors' %}{{ i }}.png">
+            <h3>Editor's Pick {{ i }}</h3>
+            <p>by Author {{ i }}</p>
+        </div>
+    {% endfor %}
+
+</div>
+
+
+
+<!-- ⭐ PREMIUM PUBLISHING STEPS SECTION -->
+<section class="publishing-steps">
+
+    <h2 class="steps-main-title">How to Publish Your Book with Our Premium Services</h2>
+
+    <div class="steps-wrapper">
+
+        <div class="step-card">
+            <div class="step-icon">📞</div>
+            <h3>Reach Out for an Exclusive Consultation</h3>
+            <p>Share your proposal or manuscript with our publishing experts.</p>
+        </div>
+
+        <div class="step-card">
+            <div class="step-icon">📝</div>
+            <h3>Receive Expert Evaluation from Us</h3>
+            <p>Our editorial team reviews and guides your book professionally.</p>
+        </div>
+
+        <div class="step-card">
+            <div class="step-icon">💼</div>
+            <h3>Choose and Tailor Your Premium Package</h3>
+            <p>Pick from world-class customizable publishing services.</p>
+        </div>
+
+        <div class="step-card">
+            <div class="step-icon">🎨</div>
+            <h3>Experience Elite Designing & Editing</h3>
+            <p>We handle editing, cover design, illustration & typesetting.</p>
+        </div>
+
+        <div class="step-card">
+            <div class="step-icon">🚀</div>
+            <h3>Relax and Let Us Handle the Rest</h3>
+            <p>Your book gets published globally with full marketing support.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<script>
+    function filterBooks(category, event) {
+        let cards = document.querySelectorAll(".book-card");
+        let buttons = document.querySelectorAll(".category-buttons button");
+
+        buttons.forEach(btn => btn.classList.remove("active"));
+        event.target.classList.add("active");
+
+        cards.forEach(card => {
+            if (card.classList.contains("category-" + category)) {
+                card.style.display = "block";
+                card.classList.add("fade-card");
+            } else {
+                card.style.display = "none";
+                card.classList.remove("fade-card");
+            }
+        });
+    }
+</script>
+
+{% endblock %}

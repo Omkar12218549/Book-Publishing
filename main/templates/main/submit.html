@@ -1,0 +1,327 @@
+{% extends "main/base.html" %}
+{% load static %}
+{% block title %}Submit Your Manuscript - BookHub{% endblock %}
+
+{% block content %}
+<style>
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: radial-gradient(circle at top, #0b132b, #04070f 75%);
+        color: #fff;
+        margin: 0;
+        padding-bottom: 50px;
+    }
+
+    /* ------------------------------------
+       BANNER
+    ------------------------------------ */
+    .banner {
+        width: 100%;
+        height: 330px;
+        border-radius: 20px;
+        overflow: hidden;
+        margin-bottom: 30px;
+        box-shadow: 0 0 35px rgba(0, 200, 255, 0.25);
+    }
+    .banner img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: brightness(75%) saturate(1.2);
+    }
+
+    /* ------------------------------------
+       QUOTE BOX
+    ------------------------------------ */
+    .quote-box {
+        max-width: 900px;
+        margin: 30px auto 45px;
+        padding: 25px 35px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.08);
+        border-left: 5px solid #00eaff;
+        backdrop-filter: blur(6px);
+        text-align: center;
+        font-size: 1.4rem;
+        line-height: 2.1rem;
+        color: #e9faff;
+        font-style: italic;
+        transition: 0.6s ease;
+        box-shadow: 0 0 25px rgba(0, 200, 255, 0.2);
+    }
+    .quote-author { margin-top: 10px; color: #9ee8ff; font-weight: 600; }
+
+    /* ------------------------------------
+       FORM BOX
+    ------------------------------------ */
+    .submit-box {
+        max-width: 780px;
+        margin: 50px auto;
+        padding: 55px;
+        border-radius: 25px;
+
+        background-image: url("{% static 'main/images/form_bg.jpg' %}");
+        background-size: cover;
+        background-position: center;
+
+        position: relative;
+        overflow: hidden;
+
+        box-shadow: 0 0 20px rgba(0, 200, 255, 0.4);
+        animation: glowBox 5s infinite alternate ease-in-out;
+    }
+
+    @keyframes glowBox {
+        0% { box-shadow: 0 0 20px #009dff; }
+        100% { box-shadow: 0 0 45px #00ffff; }
+    }
+
+    .submit-box::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.55);
+        backdrop-filter: blur(4px);
+        z-index: 1;
+    }
+    .submit-box * { position: relative; z-index: 2; }
+
+    /* Side Bars */
+    .side-bar {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 90px;
+        padding: 25px 10px;
+        font-size: 1.4rem;
+        font-weight: 800;
+        text-align: center;
+
+        border-radius: 18px;
+        background: linear-gradient(180deg, #00d4ff, #0077ff);
+        color: white;
+        text-shadow: 0 0 10px #00eaff;
+
+        writing-mode: vertical-rl;
+        letter-spacing: 2px;
+
+        animation: neonPulse 3s infinite alternate;
+    }
+    @keyframes neonPulse {
+        0% { box-shadow: 0 0 15px #00d4ff; }
+        100% { box-shadow: 0 0 40px #00ffff; }
+    }
+
+    .side-left { left: -110px; }
+    .side-right { right: -110px; }
+
+    /* Headings */
+    h2 {
+        text-align: center;
+        font-size: 2.8rem;
+        margin-bottom: 10px;
+        background: linear-gradient(90deg, #00dbde, #fc00ff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-shadow: 0 0 15px #00eaff;
+    }
+
+    /* Inputs */
+    .input-box { margin-bottom: 30px; position: relative; }
+    .input-box input {
+        width: 100%;
+        padding: 15px 18px 15px 48px;
+        border-radius: 12px;
+        background: rgba(0, 0, 0, 0.35);
+        border: 1px solid rgba(0, 191, 255, 0.4);
+        color: white;
+    }
+    .input-box input:focus {
+        border-color: #00eaff;
+        box-shadow: 0 0 15px #00bfff;
+    }
+    .input-box i {
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        font-size: 1.2rem;
+        color: #00d4ff;
+    }
+
+    .file-input {
+        padding: 14px;
+        width: 100%;
+        border-radius: 12px;
+        background: rgba(0, 0, 0, 0.35);
+        border: 1px solid rgba(0, 191, 255, 0.4);
+        color: #b8d8ff;
+        margin-bottom: 30px;
+    }
+
+    .btn-submit {
+        width: 100%;
+        background: linear-gradient(90deg, #00d4ff, #0066ff);
+        padding: 16px;
+        border: none;
+        border-radius: 30px;
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: white;
+        cursor: pointer;
+        transition: 0.35s ease;
+        box-shadow: 0 0 25px rgba(0, 191, 255, 0.5);
+    }
+    .btn-submit:hover {
+        transform: translateY(-4px) scale(1.04);
+        box-shadow: 0 0 40px rgba(0, 191, 255, 0.9);
+    }
+
+    /* ------------------------------------
+       WHY CHOOSE US BOX (NEW)
+    ------------------------------------ */
+    .why-box {
+        max-width: 1050px;
+        margin: 60px auto;
+        padding: 45px;
+        border-radius: 25px;
+
+        background-image: url("{% static 'main/images/why_bg.jpg' %}");
+        background-size: cover;
+        background-position: center;
+
+        position: relative;
+        overflow: hidden;
+
+        box-shadow: 0 0 40px rgba(0, 200, 255, 0.25);
+    }
+
+    .why-box::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0,0,0,0.65);
+        backdrop-filter: blur(6px);
+        z-index: 1;
+    }
+    .why-box * { z-index: 2; position: relative; }
+
+    .why-title {
+        text-align: center;
+        font-size: 2.3rem;
+        font-weight: 700;
+        margin-bottom: 25px;
+        background: linear-gradient(90deg, #00d0ff, #ff00f2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .why-grid {
+        display: grid;
+        grid-template-columns: repeat(2,1fr);
+        gap: 22px;
+    }
+
+    .why-item {
+        padding: 20px;
+        background: rgba(255,255,255,0.08);
+        border-left: 4px solid #00d4ff;
+        border-radius: 12px;
+        font-size: 1.1rem;
+        line-height: 1.6rem;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+
+    .why-item i {
+        font-size: 1.6rem;
+        color: #00eaff;
+        text-shadow: 0 0 10px #00eaff;
+    }
+
+    @media (max-width: 768px){
+        .why-grid { grid-template-columns: 1fr; }
+    }
+
+</style>
+
+<!-- BANNER -->
+<div class="banner">
+    <img src="{% static 'main/images/writting.jpg' %}">
+</div>
+
+<!-- QUOTE -->
+<div class="quote-box" id="quoteBox">
+    “A room without books is like a body without a soul.”
+    <div class="quote-author">— Marcus Tullius Cicero</div>
+</div>
+
+<!-- SUBMIT FORM -->
+<div class="submit-box">
+
+    <div class="side-bar side-left">PUBLISH</div>
+    <div class="side-bar side-right">INSPIRE</div>
+
+    <h2>Submit Your Manuscript</h2>
+    <p>Your publishing journey begins with one simple upload.</p>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+    
+        <div class="input-box">
+            <i class="fas fa-book"></i>
+            <input type="text" name="title" placeholder="Enter your book title" required>
+        </div>
+    
+        <div class="input-box">
+            <i class="fas fa-user"></i>
+            <input type="text" name="author" placeholder="Enter author name" required>
+        </div>
+    
+        <div class="input-box">
+            <i class="fas fa-envelope"></i>
+            <input type="email" name="email" placeholder="Enter your email" required>
+        </div>
+    
+        <label style="color:#d4f3ff;">Upload Manuscript (PDF / DOCX)</label>
+        <input type="file" name="manuscript" class="file-input" required>
+    
+        <button type="submit" class="btn-submit">Submit Manuscript</button>
+    
+        {% if success %}
+        <div style="
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-left: 5px solid #28a745;
+            margin-bottom: 20px;
+            border-radius: 5px;">
+            ✅ Your manuscript has been submitted successfully!
+        </div>
+        {% endif %}
+    </form>
+    
+</div>
+
+<!-- WHY CHOOSE US -->
+<div class="why-box">
+    <div class="why-title">WHY CHOOSE US FOR A PREMIUM PUBLISHING EXPERIENCE?</div>
+
+    <div class="why-grid">
+        <div class="why-item"><i class="fas fa-certificate"></i> ISO 9001:2015 Certified Excellence with Over 10 Years of Expertise</div>
+        <div class="why-item"><i class="fas fa-barcode"></i> Effortless ISBN Allotment for a Seamless Publishing Journey</div>
+        <div class="why-item"><i class="fas fa-copyright"></i> Retain Full Copyright and Control Over Your Work</div>
+        <div class="why-item"><i class="fas fa-money-bill-wave"></i> 100% Royalty on Net Profit for Maximum Earnings</div>
+        <div class="why-item"><i class="fas fa-globe"></i> Exclusive Global Distribution Network Reaching Readers Worldwide</div>
+        <div class="why-item"><i class="fas fa-layer-group"></i> Comprehensive 360° Publishing Support with Tailored Packages</div>
+        <div class="why-item"><i class="fas fa-print"></i> Print-on-Demand Service for Flexible Production</div>
+        <div class="why-item"><i class="fas fa-tablet-alt"></i> Available in Print and Digital Formats for Widespread Accessibility</div>
+        <div class="why-item"><i class="fas fa-bullhorn"></i> Holistic Marketing Solutions to Elevate Your Book’s Reach</div>
+        <div class="why-item"><i class="fas fa-check-circle"></i> Personalized Services Meeting International Standards</div>
+        <div class="why-item"><i class="fas fa-credit-card"></i> Flexible Payment Options, Including EMI for Convenience</div>
+        <div class="why-item"><i class="fas fa-chart-line"></i> Complete Control and Visibility Through an Author Dashboard</div>
+    </div>
+</div>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+{% endblock %}

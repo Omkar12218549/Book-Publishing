@@ -1,0 +1,296 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at 20% 20%, #060818, #01040e, #020617);
+  color: #fff;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Floating Quotes in Sky */
+.quote {
+  position: absolute;
+  font-size: 1rem;
+  color: rgba(0, 255, 255, 0.7);
+  font-weight: 500;
+  opacity: 0.6;
+  animation: quoteFloat 12s infinite ease-in-out;
+  text-shadow: 0 0 10px rgba(0, 255, 255, 0.8);
+  max-width: 200px;
+}
+
+@keyframes quoteFloat {
+  0% { transform: translateY(0px); opacity: 0.5; }
+  50% { transform: translateY(-40px); opacity: 1; }
+  100% { transform: translateY(0px); opacity: 0.5; }
+}
+
+
+/* Floating Glowing Particles */
+@keyframes float {
+  0% { transform: translateY(0) translateX(0); opacity: 0.5; }
+  50% { transform: translateY(-80px) translateX(40px); opacity: 1; }
+  100% { transform: translateY(0) translateX(0); opacity: 0.5; }
+}
+
+.particle {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #00e0ff;
+  opacity: 0.4;
+  filter: blur(4px);
+  animation: float 5s infinite ease-in-out;
+}
+
+{% for i in "12345678901234567890" %}
+.particle:nth-child({{ forloop.counter }}) { 
+  top: {{ forloop.counter0|add:5 }}%;
+  left: {{ forloop.counter|add:10 }}%;
+  animation-delay: {{ forloop.counter0|add:1 }}s; 
+}
+{% endfor %}
+
+/* Hero Section */
+.hero {
+  text-align: center;
+  padding: 120px 10% 100px;
+  background: linear-gradient(160deg, rgba(0,191,255,0.1) 0%, rgba(0,0,0,0.7) 60%);
+  position: relative;
+  z-index: 2;
+}
+.hero h1 {
+  font-size: 3.8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  background: linear-gradient(90deg, #00dbde, #fc00ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero p {
+  font-size: 1.3rem;
+  color: #ccc;
+  margin-top: 20px;
+}
+
+/* Course Section */
+.courses {
+  padding: 80px 8%;
+  background: rgba(255,255,255,0.04);
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 40px;
+}
+
+/* Course Cards */
+.course-card {
+  position: relative;
+  overflow: hidden;
+  background: rgba(255,255,255,0.07);
+  border-radius: 18px;
+  border: 1px solid rgba(0,255,255,0.2);
+  backdrop-filter: blur(8px);
+  transition: transform 0.4s, box-shadow 0.4s;
+}
+.course-card:hover {
+  transform: translateY(-12px) scale(1.05);
+  box-shadow: 0 0 30px rgba(0,255,255,0.35);
+  border-color: rgba(0,255,255,0.6);
+}
+.course-card img {
+  width: 100%;
+  height: 180px;
+  border-radius: 18px 18px 0 0;
+  object-fit: cover;
+}
+
+.course-card h2 {
+  color: #00eaff;
+  margin: 15px 15px 5px;
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+.course-card p {
+  color: #ccc;
+  font-size: 15px;
+  padding: 0 15px;
+}
+
+/* Buttons */
+.enroll-btn {
+  margin: 15px 0 25px;
+  background: linear-gradient(90deg, #00bfff, #0072ff);
+  border: none;
+  color: white;
+  padding: 10px 25px;
+  border-radius: 25px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.enroll-btn:hover {
+  box-shadow: 0 0 25px #00bfff;
+  transform: scale(1.1);
+}
+
+/* Popup */
+.popup {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.8);
+  backdrop-filter: blur(5px);
+}
+.popup-content {
+  background: rgba(255,255,255,0.08);
+  border-radius: 20px;
+  width: 90%;
+  max-width: 450px;
+  margin: 100px auto;
+  padding: 30px;
+  color: #fff;
+  box-shadow: 0 0 30px rgba(0,191,255,0.3);
+  text-align: center;
+}
+.close-btn {
+  float: right;
+  font-size: 24px;
+  cursor: pointer;
+  color: #00bfff;
+}
+.popup-content input, .popup-content textarea {
+  width: 100%;
+  margin: 10px 0;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.1);
+  color: white;
+  font-size: 15px;
+}
+</style>
+
+<!-- Floating Particles -->
+{% for i in "12345678901234567890" %}
+<div class="particle"></div>
+{% endfor %}
+
+<!-- Floating Quotes -->
+<div class="quote" style="top:12%; left:10%;">"A reader lives a thousand lives."</div>
+<div class="quote" style="top:25%; left:70%;">"Creativity begins with dreaming."</div>
+<div class="quote" style="top:40%; left:20%;">"Write something worth reading."</div>
+<div class="quote" style="top:55%; left:80%;">"Knowledge is your superpower."</div>
+<div class="quote" style="top:70%; left:15%;">"Design with emotion and intent."</div>
+<div class="quote" style="top:85%; left:60%;">"Learning today builds tomorrow."</div>
+<div class="quote" style="top:18%; left:50%;">"Dreams are the first step to creation."</div>
+<div class="quote" style="top:28%; left:30%;">"Your story matters. Tell it boldly."</div>
+<div class="quote" style="top:38%; left:82%;">"Every page is a new beginning."</div>
+<div class="quote" style="top:48%; left:5%;">"Think deeply. Create fearlessly."</div>
+<div class="quote" style="top:58%; left:42%;">"Imagination is infinite like the sky."</div>
+<div class="quote" style="top:68%; left:75%;">"Great things take time—and passion."</div>
+<div class="quote" style="top:78%; left:28%;">"Your voice is your superpower."</div>
+<div class="quote" style="top:88%; left:52%;">"Stories shape the world we live in."</div>
+<div class="quote" style="top:32%; left:12%;">"Create something the world will feel."</div>
+<div class="quote" style="top:62%; left:90%;">"Every idea begins with a spark."</div>
+
+
+<!-- Hero -->
+<section class="hero">
+  <h1>📚 Our Courses</h1>
+  <p>Choose your path and start learning today.</p>
+</section>
+
+<!-- Courses -->
+<section class="courses">
+  <div class="course-grid">
+
+    <!-- 1 -->
+    <div class="course-card">
+      <img src="{% static 'main/images/fiction.jpg' %}">
+      <h2>Fiction Writing</h2>
+      <p>Bring your imagination to life and create unforgettable stories.</p>
+      <button class="enroll-btn" onclick="openPopup('Fiction Writing')">Enroll Now</button>
+    </div>
+
+    <!-- 2 -->
+    <div class="course-card">
+      <img src="{% static 'main/images/nonfiction.jpg' %}">
+      <h2>Non-Fiction Authoring</h2>
+      <p>Write powerful real-world content that educates & inspires.</p>
+      <button class="enroll-btn" onclick="openPopup('Non-Fiction')">Enroll Now</button>
+    </div>
+
+    <!-- 3 -->
+    <div class="course-card">
+      <img src="{% static 'main/images/tech.jpg' %}">
+      <h2>Computer Science</h2>
+      <p>Master algorithms, AI, and modern hands-on development.</p>
+      <button class="enroll-btn" onclick="openPopup('Computer Science')">Enroll Now</button>
+    </div>
+
+    <!-- 4 -->
+    <div class="course-card">
+      <img src="{% static 'main/images/design.jpg' %}">
+      <h2>UI/UX Design</h2>
+      <p>Design modern, aesthetic and user-friendly digital experiences.</p>
+      <button class="enroll-btn" onclick="openPopup('UI/UX Design')">Enroll Now</button>
+    </div>
+
+    <!-- ⭐ NEW COURSE 5 -->
+    <div class="course-card">
+      <img src="{% static 'main/images/marketing.png' %}">
+      <h2>Digital Marketing Mastery</h2>
+      <p>Learn SEO, social media ads, branding & audience growth.</p>
+      <button class="enroll-btn" onclick="openPopup('Digital Marketing')">Enroll Now</button>
+    </div>
+
+    <!-- ⭐ NEW COURSE 6 -->
+    <div class="course-card">
+      <img src="{% static 'main/images/video.jpg' %}">
+      <h2>Creative Video Editing</h2>
+      <p>Edit cinematic videos using Premiere Pro, DaVinci, and CapCut.</p>
+      <button class="enroll-btn" onclick="openPopup('Video Editing')">Enroll Now</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- Enroll Popup -->
+<div id="enrollPopup" class="popup">
+  <div class="popup-content">
+    <span class="close-btn" onclick="closePopup()">&times;</span>
+    <h2>Enroll Now</h2>
+    <form method="POST" action="{% url 'join' %}">
+      {% csrf_token %}
+      <input type="text" id="courseName" name="course" placeholder="Course Name" required>
+      <input type="text" name="name" placeholder="Full Name" required>
+      <input type="email" name="email" placeholder="Email" required>
+      <textarea name="message" placeholder="Tell us about your goals..." rows="3"></textarea>
+      <button type="submit" class="enroll-btn">Submit</button>
+    </form>
+  </div>
+</div>
+
+<script>
+function openPopup(courseTitle) {
+    document.getElementById("enrollPopup").style.display = "block";
+    document.getElementById("courseName").value = courseTitle;
+}
+function closePopup() {
+    document.getElementById("enrollPopup").style.display = "none";
+}
+</script>
+
+{% endblock %}

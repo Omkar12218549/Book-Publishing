@@ -1,0 +1,402 @@
+{% extends "main/base.html" %}
+{% load static %}
+{% block title %}About Us | Book Haven{% endblock %}
+
+{% block content %}
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Georgia', serif;
+        background: #0a1229;
+        background-attachment: fixed;
+        color: #e2ecff;
+    }
+
+    #about-bg {
+        position: fixed;
+        top: 0;
+        left: 0; 
+        width: 100%;
+        height: 100%;
+        z-index: -2;
+        background: linear-gradient(120deg, #071027, #102a5c, #234b9b);
+        background-size: 300% 300%;
+        animation: aboutGradient 8s ease-in-out infinite;
+    }
+
+    @keyframes aboutGradient {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    .glow-circle {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(173, 216, 255, 0.8);
+        box-shadow: 0 0 40px rgba(170, 220, 255, 0.9);
+        animation: floatCircle 10s linear infinite;
+    }
+
+    @keyframes floatCircle {
+        from { transform: translateY(0px) scale(1); opacity: 1; }
+        to { transform: translateY(-1200px) scale(1.4); opacity: 0; }
+    }
+
+    .about-container {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 80px 30px;
+    }
+
+    .about-card {
+        background: rgba(255, 255, 255, 0.12);
+        border-radius: 25px;
+        padding: 50px;
+        max-width: 850px;
+        text-align: center;
+        backdrop-filter: blur(22px);
+        box-shadow: 0 0 30px rgba(200, 220, 255, 0.25);
+        animation: fadeUp 1.4s ease;
+    }
+
+    @keyframes fadeUp {
+        from { transform: translateY(60px); opacity: 0; }
+        to { transform: translateY(0px); opacity: 1; }
+    }
+
+    .about-card h2 {
+        font-size: 2.8rem;
+        font-weight: bold;
+        background: linear-gradient(90deg, #c6dbff, #e1eeff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-shadow: 0 0 15px rgba(170, 215, 255, 0.4);
+        margin-bottom: 20px;
+    }
+
+    .about-card p {
+        color: #dce8ff;
+        font-size: 1.15rem;
+        line-height: 1.8;
+        margin-bottom: 30px;
+    }
+
+    .mission-boxes {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+        margin-top: 30px;
+    }
+
+    .mission-box {
+        background: rgba(255, 255, 255, 0.20);
+        padding: 18px;
+        border-radius: 15px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 0 20px rgba(190, 210, 255, 0.25);
+        transition: 0.3s ease;
+    }
+
+    .mission-box:hover {
+        transform: translateY(-10px) scale(1.05);
+        background: rgba(255, 255, 255, 0.35);
+        box-shadow: 0 0 30px rgba(200, 220, 255, 0.45);
+    }
+
+    .mission-box h4 {
+        color: #d2e2ff;
+        font-size: 1.2rem;
+        margin-bottom: 8px;
+    }
+
+    /* Distribution */
+    .distribution-section {
+        padding: 90px 20px;
+        text-align: center;
+    }
+
+    .distribution-title {
+        font-size: 3rem;
+        font-weight: bold;
+        background: linear-gradient(90deg, #ff6b6b, #ffd66b, #6bff8a, #6bbaff, #b06bff);
+        background-size: 400% 400%;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: colorShift 6s ease-in-out infinite;
+        margin-bottom: 40px;
+    }
+
+    @keyframes colorShift {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    .country-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 25px;
+        max-width: 1000px;
+        margin: auto;
+    }
+
+    .country-box {
+        background: rgba(255, 255, 255, 0.25);
+        padding: 15px;
+        border-radius: 15px;
+        color: #eef3ff;
+        font-size: 1.1rem;
+        font-weight: bold;
+        backdrop-filter: blur(9px);
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.25);
+        transition: 0.3s;
+    }
+
+    .country-box:hover {
+        transform: scale(1.08);
+        box-shadow: 0 0 28px rgba(255, 255, 255, 0.45);
+    }
+
+
+    /* NEW SECTIONS START HERE ----------------------------- */
+
+    /* ⭐ Timeline Section */
+    .timeline-section {
+        padding: 80px 20px;
+        text-align: center;
+    }
+    .timeline-title {
+        font-size: 2.5rem;
+        margin-bottom: 40px;
+        color: #dce8ff;
+    }
+    .timeline-line {
+        width: 6px;
+        background: rgba(255,255,255,0.3);
+        margin: auto;
+        position: relative;
+    }
+    .timeline-item {
+        margin: 60px auto;
+        width: 60%;
+        background: rgba(255,255,255,0.15);
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0 0 20px rgba(200,220,255,0.3);
+        animation: fadeUp 1.2s ease-in-out;
+    }
+
+    /* ⭐ Team Section */
+    .team-section {
+        padding: 80px 20px;
+        text-align: center;
+    }
+    .team-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 25px;
+    }
+    .team-card {
+        background: rgba(255,255,255,0.2);
+        border-radius: 20px;
+        padding: 20px;
+        transition: .3s ease;
+    }
+    .team-card:hover {
+        transform: translateY(-10px) scale(1.05);
+    }
+    .team-img {
+        width: 100%;
+        height: 230px;
+        border-radius: 15px;
+        object-fit: cover;
+    }
+
+    /* ⭐ Why Choose Us */
+    .why-section {
+        padding: 80px 20px; text-align:center;
+    }
+    .why-grid {
+        display:grid;
+        grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+        gap:25px;
+    }
+    .why-box {
+        background: rgba(255,255,255,0.18);
+        padding: 25px;
+        border-radius: 18px;
+        box-shadow: 0 0 25px rgba(150,180,255,0.3);
+        transition: .3s ease;
+    }
+    .why-box:hover {
+        transform: translateY(-10px);
+        background: rgba(255,255,255,0.32);
+    }
+
+    /* ⭐ Testimonials */
+    .test-section { padding:80px 20px; text-align:center; }
+    .test-card {
+        background: rgba(255,255,255,0.2);
+        padding: 25px;
+        margin: 20px auto;
+        max-width: 700px;
+        border-radius: 20px;
+    }
+
+    /* ⭐ CTA */
+    .cta-section {
+        padding: 100px 20px;
+        text-align:center;
+    }
+    .cta-btn {
+        background:#6bbaff;
+        color:#0a1229;
+        padding:12px 30px;
+        border-radius:20px;
+        font-weight:bold;
+        transition:.3s;
+    }
+    .cta-btn:hover {
+        background:#b8daff;
+    }
+</style>
+
+<div id="about-bg"></div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const bg = document.getElementById("about-bg");
+  for (let i = 0; i < 80; i++) {
+    const circle = document.createElement("div");
+    circle.classList.add("glow-circle");
+
+    const size = Math.random() * 70 + 30;
+    circle.style.width = size + "px";
+    circle.style.height = size + "px";
+
+    circle.style.left = Math.random() * 100 + "vw";
+    circle.style.bottom = "-150px";
+    circle.style.animationDuration = (6 + Math.random() * 6) + "s";
+    circle.style.opacity = Math.random() * 0.8 + 0.4;
+
+    bg.appendChild(circle);
+  }
+});
+</script>
+
+
+<!-- ABOUT SECTION -->
+<div class="about-container">
+  <div class="about-card">
+    <h2>About Book Haven</h2>
+
+    <p>
+      Book Haven is an independent publishing platform where creativity meets  
+      the power of global distribution. We help writers publish, promote,  
+      and succeed with author-centered services.
+    </p>
+
+    <p>
+      Our mission is simple:  
+      <strong>Empower every storyteller to reach the world — beautifully and effortlessly.</strong>
+    </p>
+
+    <div class="mission-boxes">
+        <div class="mission-box"><h4>📚 Accessible Publishing</h4></div>
+        <div class="mission-box"><h4>🌍 Global Reach</h4></div>
+        <div class="mission-box"><h4>🎨 Creative Design</h4></div>
+        <div class="mission-box"><h4>🚀 Author Growth</h4></div>
+        <div class="mission-box"><h4>🛡 Quality Editing</h4></div>
+        <div class="mission-box"><h4>📈 Marketing Strategy</h4></div>
+    </div>
+  </div>
+</div>
+
+<!-- DISTRIBUTION -->
+<div class="distribution-section">
+    <h2 class="distribution-title">Our Distribution Range</h2>
+    <div class="country-grid">
+        <div class="country-box">🇮🇳 India</div>
+        <div class="country-box">🇺🇸 USA</div>
+        <div class="country-box">🇬🇧 UK</div>
+        <div class="country-box">🇦🇺 Australia</div>
+        <div class="country-box">🇨🇦 Canada</div>
+        <div class="country-box">🇩🇪 Germany</div>
+        <div class="country-box">🇫🇷 France</div>
+        <div class="country-box">🇯🇵 Japan</div>
+        <div class="country-box">🇧🇷 Brazil</div>
+        <div class="country-box">+ 90 More… 🌍</div>
+    </div>
+</div>
+
+<!-- ⭐ TIMELINE SECTION -->
+<div class="timeline-section">
+    <h2 class="timeline-title">Our Journey</h2>
+    
+    <div class="timeline-item">📘 2018 — Book Haven was born as a small designer-led publishing studio.</div>
+    <div class="timeline-item">🌍 2020 — Expanded to global distribution across 40+ countries.</div>
+    <div class="timeline-item">🚀 2022 — Introduced premium author services & marketing.</div>
+    <div class="timeline-item">✨ 2024 — Serving 10,000+ authors worldwide.</div>
+</div>
+
+<!-- ⭐ TEAM SECTION -->
+<div class="team-section">
+    <h2 class="timeline-title">Meet Our Creative Team</h2>
+
+    <div class="team-grid">
+        <div class="team-card">
+            <img src="https://i.ibb.co/0jN9VKr/team1.jpg" class="team-img">
+            <h3>Sarah Thompson</h3>
+            <p>Lead Designer</p>
+        </div>
+
+        <div class="team-card">
+            <img src="https://i.ibb.co/8czRr63/team2.jpg" class="team-img">
+            <h3>Michael Carter</h3>
+            <p>Publishing Director</p>
+        </div>
+
+        <div class="team-card">
+            <img src="https://i.ibb.co/4Jgf4XL/team3.jpg" class="team-img">
+            <h3>Amanda Lee</h3>
+            <p>Senior Editor</p>
+        </div>
+    </div>
+</div>
+
+<!-- ⭐ WHY CHOOSE US -->
+<div class="why-section">
+    <h2 class="timeline-title">Why Authors Choose Us</h2>
+
+    <div class="why-grid">
+        <div class="why-box">✨ 100% Royalty Control</div>
+        <div class="why-box">🚀 Fast Publishing</div>
+        <div class="why-box">📚 Professional Designers</div>
+        <div class="why-box">🌎 Worldwide Reach</div>
+    </div>
+</div>
+
+<!-- ⭐ TESTIMONIALS -->
+<div class="test-section">
+    <h2 class="timeline-title">What Authors Say</h2>
+
+    <div class="test-card">
+        “Book Haven made my publishing dream come true. Their team is absolutely magical!”
+    </div>
+
+    <div class="test-card">
+        “Beautiful designs, fast service, and amazing communication. Highly recommended!”
+    </div>
+</div>
+
+<!-- ⭐ CTA -->
+<div class="cta-section">
+    <h2>Ready to Publish Your Book?</h2>
+    <a href="{% url 'publish' %}" class="cta-btn">Start Your Journey</a>
+</div>
+
+{% endblock %}
