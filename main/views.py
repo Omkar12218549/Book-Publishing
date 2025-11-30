@@ -135,4 +135,4 @@ Check the Django admin panel to view/download the manuscript.
                 "error": "Manuscript saved, but email sending failed."
             })
 
-    return render(request, "main/submit.html")
+git init
